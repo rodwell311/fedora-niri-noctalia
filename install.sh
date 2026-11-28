@@ -127,18 +127,15 @@ sudo dnf install -y --skip-unavailable noctalia-git noctalia-greeter 2>/dev/null
 sudo dnf install -y --skip-unavailable noctalia || \
 sudo dnf install -y --skip-unavailable noctalia-git
 
-# 3. Ensure Firefox is installed and configured as default browser
-sudo dnf install -y --skip-unavailable firefox 2>/dev/null || true
-xdg-settings set default-web-browser org.mozilla.firefox.desktop 2>/dev/null || true
-xdg-mime default org.mozilla.firefox.desktop x-scheme-handler/http 2>/dev/null || true
-xdg-mime default org.mozilla.firefox.desktop x-scheme-handler/https 2>/dev/null || true
-xdg-mime default org.mozilla.firefox.desktop text/html 2>/dev/null || true
-
-# 3. Install Brave Origin Browser if not installed
+# 3. Install Brave Origin Browser and set as default
 if ! command -v brave-origin &>/dev/null && ! command -v brave-browser &>/dev/null; then
     log_info "Installing Brave Origin..."
     curl -fsS https://dl.brave.com/install.sh | FLAVOR=origin sh || true
 fi
+xdg-settings set default-web-browser brave-origin.desktop 2>/dev/null || true
+xdg-mime default brave-origin.desktop x-scheme-handler/http 2>/dev/null || true
+xdg-mime default brave-origin.desktop x-scheme-handler/https 2>/dev/null || true
+xdg-mime default brave-origin.desktop text/html 2>/dev/null || true
 
 # 4. Deploy Apple SF Pro & SF Mono Fonts (bundled in repo)
 log_info "Installing Apple SF Pro and SF Mono fonts from repo assets..."
