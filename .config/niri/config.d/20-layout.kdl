@@ -1,5 +1,6 @@
 // =============================================================================
-// 20-LAYOUT.KDL - Geometry, Columns, Shadows, and Borders
+// NIRI LAYOUT: WINDOWS 11 STYLE
+// 0px gaps, 0px square corners, flush edges against screen and taskbar
 // =============================================================================
 
 layout {
@@ -24,13 +25,18 @@ layout {
     }
 
     shadow {
-        on
-        softness 16
-        spread 1
-        offset x=0 y=2
-        color "#00000040"
-        draw-behind-window true
+        off
     }
 
     struts {}
+}
+
+window-rule {
+    geometry-corner-radius 0
+    clip-to-geometry true
+}
+
+window-rule {
+    match is-floating=true
+    geometry-corner-radius 10
 }

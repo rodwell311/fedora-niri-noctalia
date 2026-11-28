@@ -192,10 +192,12 @@ fi
 # 8. Deploy Dotfiles (.config)
 log_info "Deploying config files..."
 fetch_file ".config/niri/config.kdl" "$HOME/.config/niri/config.kdl"
-mkdir -p "$HOME/.config/niri/config.d" "$HOME/.config/niri/backups"
+mkdir -p "$HOME/.config/niri/config.d" "$HOME/.config/niri/layouts" "$HOME/.config/niri/backups"
 for f in 00-env.kdl 10-input.kdl 20-layout.kdl 30-animations.kdl 40-rules.kdl 50-autostart.kdl 60-binds.kdl; do
     fetch_file ".config/niri/config.d/$f" "$HOME/.config/niri/config.d/$f"
 done
+fetch_file ".config/niri/layouts/macos.kdl" "$HOME/.config/niri/layouts/macos.kdl"
+fetch_file ".config/niri/layouts/windows11.kdl" "$HOME/.config/niri/layouts/windows11.kdl"
 mkdir -p "$HOME/.config/noctalia/layouts" "$HOME/.config/noctalia/backups"
 for f in 00-theme.toml 10-system.toml 20-widgets.toml layout.toml; do
     fetch_file ".config/noctalia/$f" "$HOME/.config/noctalia/$f"

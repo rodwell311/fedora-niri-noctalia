@@ -2,17 +2,6 @@
 // 40-RULES.KDL - Window Rules, Floating Exceptions, and Layer Shell Rules
 // =============================================================================
 
-// Window Appearance
-window-rule {
-    geometry-corner-radius 0
-    clip-to-geometry true
-}
-
-window-rule {
-    match is-floating=true
-    geometry-corner-radius 10
-}
-
 window-rule {
     background-effect {
         blur true
@@ -58,6 +47,15 @@ window-rule {
     open-fullscreen false
 }
 
+// Keybinds launcher: floating window at 60% of the focused output
+window-rule {
+    match title="Keybinds"
+    open-floating true
+    open-fullscreen false
+    default-column-width { proportion 0.666667; }
+    default-window-height { proportion 0.666667; }
+}
+
 // Layer Shell Rules
 layer-rule {
     match namespace="^noctalia-wallpaper"
@@ -70,7 +68,7 @@ layer-rule {
 }
 
 layer-rule {
-    match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+    match namespace=r#"^noctalia-(bar-[^"]+|notification|dock|panel|attached-panel|osd)$"#
     background-effect {
         xray false
     }
@@ -94,4 +92,3 @@ blur {
 debug {
     honor-xdg-activation-with-invalid-serial
 }
-

@@ -1,0 +1,42 @@
+// =============================================================================
+// NIRI LAYOUT: WINDOWS 11 STYLE
+// 0px gaps, 0px square corners, flush edges against screen and taskbar
+// =============================================================================
+
+layout {
+    gaps 0
+    center-focused-column "never"
+    background-color "transparent"
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    default-column-width { proportion 0.5; }
+
+    focus-ring {
+        off
+    }
+
+    border {
+        off
+    }
+
+    shadow {
+        off
+    }
+
+    struts {}
+}
+
+window-rule {
+    geometry-corner-radius 0
+    clip-to-geometry true
+}
+
+window-rule {
+    match is-floating=true
+    geometry-corner-radius 10
+}
