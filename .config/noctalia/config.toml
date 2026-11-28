@@ -180,3 +180,12 @@ name = "local"
 [osd.kinds]
 volume_input = false
 privacy      = false
+
+# ==============================================================================
+# NIGHT LIGHT / READING MODE (3200K Paper Warm)
+# ==============================================================================
+[nightlight]
+enabled           = false
+force             = false
+temperature_day   = 6500
+temperature_night = 3200

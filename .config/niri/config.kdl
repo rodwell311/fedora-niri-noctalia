@@ -325,6 +325,7 @@ binds {
     Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
+    Mod+Shift+B hotkey-overlay-title="Toggle Reading Mode (3200K)" { spawn-sh "reading-mode-toggle"; }
     Mod+Shift+X hotkey-overlay-title="OCR: Copy text from screen" { spawn-sh "ocr-snip.sh"; }
 
     // Idle / Sleep Guard Toggle

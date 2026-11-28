@@ -127,6 +127,13 @@ sudo dnf install -y --skip-unavailable noctalia-git noctalia-greeter 2>/dev/null
 sudo dnf install -y --skip-unavailable noctalia || \
 sudo dnf install -y --skip-unavailable noctalia-git
 
+# 3. Ensure Firefox is installed and configured as default browser
+sudo dnf install -y --skip-unavailable firefox 2>/dev/null || true
+xdg-settings set default-web-browser org.mozilla.firefox.desktop 2>/dev/null || true
+xdg-mime default org.mozilla.firefox.desktop x-scheme-handler/http 2>/dev/null || true
+xdg-mime default org.mozilla.firefox.desktop x-scheme-handler/https 2>/dev/null || true
+xdg-mime default org.mozilla.firefox.desktop text/html 2>/dev/null || true
+
 # 3. Install Brave Origin Browser if not installed
 if ! command -v brave-origin &>/dev/null && ! command -v brave-browser &>/dev/null; then
     log_info "Installing Brave Origin..."
@@ -310,6 +317,9 @@ fetch_file "scripts/battery-alert.sh" "$HOME/.local/bin/battery-alert.sh"
 chmod +x "$HOME/.local/bin/battery-alert.sh"
 fetch_file "scripts/ocr-snip.sh" "$HOME/.local/bin/ocr-snip.sh"
 chmod +x "$HOME/.local/bin/ocr-snip.sh"
+fetch_file "scripts/reading-mode-toggle" "$HOME/.local/bin/reading-mode-toggle"
+chmod +x "$HOME/.local/bin/reading-mode-toggle"
+ln -sf "$HOME/.local/bin/reading-mode-toggle" "$HOME/.local/bin/mode-baca" 
 fetch_file "scripts/media-idle-guard.sh" "$HOME/.local/bin/media-idle-guard.sh"
 chmod +x "$HOME/.local/bin/media-idle-guard.sh"
 fetch_file "scripts/reset-mic-state.sh" "$HOME/.local/bin/reset-mic-state.sh"

@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Reading Mode Toggle for Fedora Niri + Noctalia Shell
+# Switches between normal daylight (6500K) and warm amber reading mode (3200K)
+# ==============================================================================
+
+set -euo pipefail
+
+export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-1}"
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+
+STATE_FILE="${XDG_RUNTIME_DIR}/noctalia_reading_mode.state"
+
+is_active=false
+if [ -f "$STATE_FILE" ]; then
+    is_active=true
+else
+    current_force="$(noctalia msg config-get nightlight.force 2>/dev/null || echo "false")"
+    current_enabled="$(noctalia msg config-get nightlight.enabled 2>/dev/null || echo "false")"
+    if [ "$current_force" = "true" ] && [ "$current_enabled" = "true" ]; then
+        is_active=true
+    fi
+fi
+
+action="${1:-toggle}"
+
+case "$action" in
+    on|enable)
+        target="on"
+        ;;
+    off|disable)
+        target="off"
+        ;;
+    status)
+        if [ "$is_active" = true ]; then
+            echo "on (3200K)"
+            exit 0
+        else
+            echo "off (6500K)"
+            exit 1
+        fi
+        ;;
+    toggle|*)
+        if [ "$is_active" = true ]; then
+            target="off"
+        else
+            target="on"
+        fi
+        ;;
+esac
+
+if [ "$target" = "on" ]; then
+    noctalia msg config-set nightlight.temperature_night 3200 >/dev/null 2>&1 || true
+    noctalia msg config-set nightlight.enabled true >/dev/null 2>&1 || true
+    noctalia msg config-set nightlight.force true >/dev/null 2>&1 || true
+    noctalia msg nightlight-enable >/dev/null 2>&1 || true
+    noctalia msg osd-show '{"icon":"moon-stars","value":"Mode Baca Aktif (3200K)"}' >/dev/null 2>&1 || true
+    touch "$STATE_FILE"
+    echo "Reading mode enabled (3200K)"
+else
+    noctalia msg config-set nightlight.force false >/dev/null 2>&1 || true
+    noctalia msg config-set nightlight.enabled false >/dev/null 2>&1 || true
+    noctalia msg nightlight-disable >/dev/null 2>&1 || true
+    noctalia msg osd-show '{"icon":"moon-off","value":"Mode Normal (6500K)","inactive":true}' >/dev/null 2>&1 || true
+    rm -f "$STATE_FILE"
+    echo "Reading mode disabled (6500K)"
+fi
