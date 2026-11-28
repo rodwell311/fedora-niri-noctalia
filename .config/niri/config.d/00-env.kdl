@@ -1,0 +1,24 @@
+// =============================================================================
+// 00-ENV.KDL - Environment Variables & Cursor
+// =============================================================================
+
+environment {
+    PATH "/home/rodwell/.local/bin:/usr/local/bin:/usr/bin"
+    XDG_DATA_DIRS "/home/rodwell/.local/share:/home/rodwell/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share"
+    ELECTRON_OZONE_PLATFORM_HINT "auto"
+    QT_QPA_PLATFORM "wayland"
+    QT_QPA_PLATFORMTHEME "gtk3"
+    QT_WAYLAND_DISABLE_WINDOWDECORATION "1"
+    XDG_CURRENT_DESKTOP "niri"
+    XDG_SESSION_TYPE "wayland"
+    XCURSOR_THEME "macOS"
+    XCURSOR_SIZE "22"
+}
+
+cursor {
+    xcursor-theme "macOS"
+    xcursor-size 22
+}
+
+prefer-no-csd
+screenshot-path null

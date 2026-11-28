@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Desktop Layout Switcher for Fedora Niri + Noctalia Shell
+# Toggles between macOS style (Top Bar) and Windows 11 style (Centered Taskbar)
+# ==============================================================================
+
+set -euo pipefail
+
+export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-1}"
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+
+CONFIG_DIR="${HOME}/.config/noctalia"
+LAYOUTS_DIR="${CONFIG_DIR}/layouts"
+TARGET_FILE="${CONFIG_DIR}/layout.toml"
+STATE_FILE="${XDG_RUNTIME_DIR}/noctalia_layout.state"
+
+current_mode="macos"
+if [ -f "$STATE_FILE" ]; then
+    current_mode="$(cat "$STATE_FILE")"
+elif grep -q 'position = "bottom"' "$TARGET_FILE" 2>/dev/null; then
+    current_mode="windows11"
+fi
+
+action="${1:-toggle}"
+
+case "$action" in
+    macos|mac)
+        target="macos"
+        ;;
+    windows|win|windows11)
+        target="windows11"
+        ;;
+    status)
+        echo "$current_mode"
+        exit 0
+        ;;
+    toggle|*)
+        if [ "$current_mode" = "macos" ]; then
+            target="windows11"
+        else
+            target="macos"
+        fi
+        ;;
+esac
+
+if [ "$target" = "windows11" ]; then
+    cp "${LAYOUTS_DIR}/windows11.toml" "${TARGET_FILE}"
+    echo "windows11" > "$STATE_FILE"
+    noctalia msg config-reload >/dev/null 2>&1 || true
+    noctalia msg osd-show '{"icon":"device-desktop","value":"Layout: Windows 11 Mode"}' >/dev/null 2>&1 || true
+    echo "Switched to Windows 11 layout"
+else
+    cp "${LAYOUTS_DIR}/macos.toml" "${TARGET_FILE}"
+    echo "macos" > "$STATE_FILE"
+    noctalia msg config-reload >/dev/null 2>&1 || true
+    noctalia msg osd-show '{"icon":"device-desktop","value":"Layout: macOS Mode"}' >/dev/null 2>&1 || true
+    echo "Switched to macOS layout"
+fi

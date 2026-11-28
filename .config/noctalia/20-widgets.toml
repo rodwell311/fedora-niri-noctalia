@@ -1,0 +1,51 @@
+# ==============================================================================
+# 20-WIDGETS.TOML - Reusable Component & Widget Definitions
+# ==============================================================================
+
+[widget.fedora-logo]
+type = "custom_button"
+custom_image = "/home/rodwell/.config/noctalia/icons/fedora.svg"
+custom_image_colorize = true
+tooltip = "Fedora Linux (App Launcher)"
+
+[widget.fedora-logo.actions]
+left = "panel-toggle launcher"
+right = "settings-toggle"
+
+[widget.media]
+hide_when_no_media = true
+artist_first = true
+art_size     = 18
+
+[widget.network]
+show_label = false
+vpn_status = "replace"
+
+[widget.cpu-usage]
+type = "sysmon"
+stat = "cpu_usage"
+visualization = "none"
+show_value = true
+show_glyph = true
+
+[widget.tray]
+drawer = true
+drawer_columns = 3
+drawer_item_size = 20
+hide_passive = true
+
+[widget.clock]
+format = "{:%a %b %-d  %H:%M}"
+tooltip_format = "{:%A, %d %B %Y}"
+
+[widget.battery]
+show_label = true
+
+[widget.taskbar]
+pinned_opacity = 0.6
+show_active_indicator = true
+active_indicator_color = "primary"
+icon_scale = 1.0
+group_by_workspace = false
+show_window_title = false
+item_spacing = 4

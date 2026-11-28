@@ -1,0 +1,17 @@
+id = "rodwell/layout-switcher"
+name = "Layout Switcher"
+version = "1.0.0"
+plugin_api = 26
+author = "rodwell"
+license = "MIT"
+dependencies = []
+tags = ["system", "utility", "desktop"]
+icon = "device-desktop"
+description = "Interactive layout selector for macOS and Windows 11 styles."
+
+[[launcher_provider]]
+id = "launcher"
+entry = "launcher.luau"
+prefix = "layout"
+glyph = "device-desktop"
+include_in_global_search = true

@@ -1,0 +1,92 @@
+// =============================================================================
+// 40-RULES.KDL - Window Rules, Floating Exceptions, and Layer Shell Rules
+// =============================================================================
+
+// Window Appearance
+window-rule {
+    geometry-corner-radius 10
+    clip-to-geometry true
+}
+
+window-rule {
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+// Default new windows to full-width columns, not fullscreen.
+window-rule {
+    open-maximized true
+}
+
+// Floating rules for Noctalia & Steam & dialogs
+window-rule {
+    match app-id="dev.noctalia.Noctalia"
+    open-floating true
+    open-fullscreen false
+    default-column-width { fixed 1000; }
+    default-window-height { fixed 660; }
+}
+
+window-rule {
+    match app-id="zenity"
+    match app-id="pavucontrol"
+    match app-id="blueman-manager"
+    match app-id="org.gnome.FileRoller"
+    match app-id=r#"^xdg-desktop-portal"#
+    match title="Open File"
+    match title="Save As"
+    match title="Save File"
+    match title="Open Folder"
+    match title="Choose Files"
+    open-floating true
+    open-fullscreen false
+    default-column-width { fixed 860; }
+    default-window-height { fixed 560; }
+}
+
+window-rule {
+    match app-id="steam"
+    exclude title=r#"^[Ss]team$"#
+    open-floating true
+    open-fullscreen false
+}
+
+// Layer Shell Rules
+layer-rule {
+    match namespace="^noctalia-wallpaper"
+    place-within-backdrop true
+}
+
+layer-rule {
+    match namespace="^noctalia-backdrop"
+    place-within-backdrop true
+}
+
+layer-rule {
+    match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+    background-effect {
+        xray false
+    }
+}
+
+layer-rule {
+    match namespace="noctalia-window-switcher"
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+blur {
+    passes 2
+    offset 3.0
+    noise 0.03
+    saturation 1.0
+}
+
+debug {
+    honor-xdg-activation-with-invalid-serial
+}
+

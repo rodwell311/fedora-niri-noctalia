@@ -4,3 +4,4 @@ backend_state.json
 
 # Local config snapshots
 .config/niri/backups/
+.config/noctalia/backups/

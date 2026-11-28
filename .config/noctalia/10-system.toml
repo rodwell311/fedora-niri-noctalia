@@ -1,0 +1,59 @@
+# ==============================================================================
+# 10-SYSTEM.TOML - System Daemons, Calendar, Night Light, Plugins & OSD
+# ==============================================================================
+
+[system.monitor]
+enabled = true
+cpu_poll_seconds = 1.0
+
+[calendar]
+enabled = true
+
+[calendar.account.personal]
+type = "vdir"
+name = "Personal"
+color = "#ffb4ab"
+path = "/home/rodwell/.local/share/calendars/personal"
+
+[dock]
+enabled = false
+
+[plugins]
+enabled = [ "noctalia/notes", "rodwell/calendar", "rodwell/keybind-editor", "rodwell/layout-switcher" ]
+
+[plugin_settings."noctalia/notes"]
+notes_dir = "/QuickNotes"
+
+[[plugins.source]]
+enabled = true
+kind = "git"
+location = "https://github.com/noctalia-dev/official-plugins"
+name = "official"
+
+[[plugins.source]]
+enabled = true
+kind = "git"
+location = "https://github.com/noctalia-dev/community-plugins"
+name = "community"
+
+[[plugins.source]]
+enabled = true
+kind = "path"
+location = "/home/rodwell/.local/share/noctalia/plugins"
+name = "local"
+
+# ==============================================================================
+# OSD POPUPS (Suppress intrusive random mic popups)
+# ==============================================================================
+[osd.kinds]
+volume_input = false
+privacy      = false
+
+# ==============================================================================
+# NIGHT LIGHT / READING MODE (3200K Paper Warm)
+# ==============================================================================
+[nightlight]
+enabled           = false
+force             = false
+temperature_day   = 6500
+temperature_night = 3200

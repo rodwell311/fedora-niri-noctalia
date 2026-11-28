@@ -12,6 +12,19 @@ plugin_api = 26
 tags = ["productivity"]
 
 [[plugin]]
+id = "rodwell/todo"
+name = "To-Do"
+version = "1.0.0"
+updated_at = 1792983685
+added_at = 1781039692
+author = "rodwell"
+license = "MIT"
+icon = "checkbox"
+description = "Smart To-Do List manager with one-time, deadline, and multi-day duration tracking."
+plugin_api = 26
+tags = ["productivity"]
+
+[[plugin]]
 id = "rodwell/keybind-editor"
 name = "Keybinds"
 version = "1.0.0"
@@ -23,3 +36,16 @@ icon = "keyboard"
 description = "Search, filter, and edit Niri keyboard shortcuts."
 plugin_api = 26
 tags = ["system", "utility"]
+
+[[plugin]]
+id = "rodwell/layout-switcher"
+name = "Layout Switcher"
+version = "1.0.0"
+updated_at = 1795904501
+added_at = 1795904501
+author = "rodwell"
+license = "MIT"
+icon = "device-desktop"
+description = "Interactive layout selector for macOS and Windows 11 styles."
+plugin_api = 26
+tags = ["system", "utility", "desktop"]

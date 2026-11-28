@@ -1,0 +1,22 @@
+// =============================================================================
+// 10-INPUT.KDL - Keyboard, Touchpad, and Mouse
+// =============================================================================
+
+input {
+    keyboard {
+        xkb {
+            // layout "us"
+        }
+        numlock
+    }
+    touchpad {
+        tap
+        dwt
+        natural-scroll
+    }
+    mouse {
+        // accel-profile "flat"
+    }
+    // focus-follows-mouse
+    workspace-auto-back-and-forth
+}

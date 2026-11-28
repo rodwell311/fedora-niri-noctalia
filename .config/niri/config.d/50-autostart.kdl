@@ -1,0 +1,13 @@
+// =============================================================================
+// 50-AUTOSTART.KDL - Startup Daemons & Compositor Defaults
+// =============================================================================
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+// Autostart background processes
+spawn-at-startup "gnome-keyring-daemon" "--start" "--components=secrets,pkcs11,ssh"
+spawn-at-startup "noctalia"
+// Idle & Sleep management is handled by systemd user services:
+// swayidle-idle.service, swayidle-sleep.service, and media-idle-guard.service
