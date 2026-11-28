@@ -4,8 +4,13 @@
 
 // Window Appearance
 window-rule {
-    geometry-corner-radius 10
+    geometry-corner-radius 0
     clip-to-geometry true
+}
+
+window-rule {
+    match is-floating=true
+    geometry-corner-radius 10
 }
 
 window-rule {

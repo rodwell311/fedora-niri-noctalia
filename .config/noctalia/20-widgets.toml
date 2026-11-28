@@ -2,6 +2,7 @@
 # 20-WIDGETS.TOML - Reusable Component & Widget Definitions
 # ==============================================================================
 
+# macOS / Generic Start Button
 [widget.fedora-logo]
 type = "custom_button"
 custom_image = "/home/rodwell/.config/noctalia/icons/fedora.svg"
@@ -11,6 +12,17 @@ tooltip = "Fedora Linux (App Launcher)"
 [widget.fedora-logo.actions]
 left = "panel-toggle launcher"
 right = "settings-toggle"
+
+# Windows 11 Start Button
+[widget.windows-logo]
+type = "custom_button"
+custom_image = "/home/rodwell/.config/noctalia/icons/windows11.svg"
+custom_image_colorize = false
+tooltip = "Start"
+
+[widget.windows-logo.actions]
+left = "panel-toggle launcher"
+right = "panel-toggle session"
 
 [widget.media]
 hide_when_no_media = true
@@ -34,13 +46,32 @@ drawer_columns = 3
 drawer_item_size = 20
 hide_passive = true
 
+# macOS Clock
 [widget.clock]
 format = "{:%a %b %-d  %H:%M}"
 tooltip_format = "{:%A, %d %B %Y}"
 
+# Windows 11 Compact Two-Line Clock (Time on top, Date below)
+[widget.win-clock]
+type = "clock"
+format = "{:%H:%M\n%d/%m/%Y}"
+tooltip_format = "{:%A, %d %B %Y}"
+
+# macOS Battery (with percentage label)
 [widget.battery]
 show_label = true
 
+# Windows 11 Battery (icon only, no text label/percentage)
+[widget.win-battery]
+type = "battery"
+show_label = false
+
+# Windows 11 Volume (icon only, no percentage)
+[widget.win-volume]
+type = "volume"
+show_label = false
+
+# Windows 11 Centered Taskbar with Active Indicator Line
 [widget.taskbar]
 pinned_opacity = 0.6
 show_active_indicator = true

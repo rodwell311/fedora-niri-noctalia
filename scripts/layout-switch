@@ -46,12 +46,16 @@ esac
 if [ "$target" = "windows11" ]; then
     cp "${LAYOUTS_DIR}/windows11.toml" "${TARGET_FILE}"
     echo "windows11" > "$STATE_FILE"
+    noctalia msg dock-hide >/dev/null 2>&1 || true
+    noctalia msg config-set dock.enabled false >/dev/null 2>&1 || true
     noctalia msg config-reload >/dev/null 2>&1 || true
-    noctalia msg osd-show '{"icon":"device-desktop","value":"Layout: Windows 11 Mode"}' >/dev/null 2>&1 || true
+    noctalia msg osd-show '{"icon":"brand-windows","value":"Layout: Windows 11 Mode"}' >/dev/null 2>&1 || true
     echo "Switched to Windows 11 layout"
 else
     cp "${LAYOUTS_DIR}/macos.toml" "${TARGET_FILE}"
     echo "macos" > "$STATE_FILE"
+    noctalia msg dock-hide >/dev/null 2>&1 || true
+    noctalia msg config-set dock.enabled false >/dev/null 2>&1 || true
     noctalia msg config-reload >/dev/null 2>&1 || true
     noctalia msg osd-show '{"icon":"device-desktop","value":"Layout: macOS Mode"}' >/dev/null 2>&1 || true
     echo "Switched to macOS layout"

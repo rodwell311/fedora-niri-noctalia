@@ -203,6 +203,7 @@ done
 fetch_file ".config/noctalia/layouts/macos.toml" "$HOME/.config/noctalia/layouts/macos.toml"
 fetch_file ".config/noctalia/layouts/windows11.toml" "$HOME/.config/noctalia/layouts/windows11.toml" 
 fetch_file ".config/noctalia/icons/fedora.svg" "$HOME/.config/noctalia/icons/fedora.svg"
+fetch_file ".config/noctalia/icons/windows11.svg" "$HOME/.config/noctalia/icons/windows11.svg"
 fetch_file ".config/noctalia/palettes/CatppuccinCustom.json" "$HOME/.config/noctalia/palettes/CatppuccinCustom.json"
 fetch_file ".config/alacritty/alacritty.toml" "$HOME/.config/alacritty/alacritty.toml"
 fetch_file ".config/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"

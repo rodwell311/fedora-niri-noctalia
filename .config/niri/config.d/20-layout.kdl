@@ -3,7 +3,7 @@
 // =============================================================================
 
 layout {
-    gaps 5
+    gaps 0
     center-focused-column "never"
     background-color "transparent"
 

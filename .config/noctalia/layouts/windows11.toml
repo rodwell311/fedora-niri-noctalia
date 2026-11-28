@@ -1,6 +1,6 @@
 # ==============================================================================
 # NOCTALIA LAYOUT: WINDOWS 11 STYLE
-# Bottom taskbar (42px), centered Start + app icons, attached Start menu
+# Bottom taskbar (40px), centered Start + app icons, attached Start menu, no capsule borders
 # ==============================================================================
 
 [shell.panel]
@@ -26,30 +26,26 @@ enabled            = true
 auto_hide          = false
 reserve_space      = true
 layer              = "top"
-thickness          = 42
+thickness          = 40
 background_opacity = 0.85
 border_width       = 0.0
-shadow             = true
+shadow             = false
 contact_shadow     = false
 panel_overlap      = 0
 radius             = 0
 margin_ends        = 0
 margin_edge        = 0
-padding            = 8
-widget_spacing     = 8
+padding            = 6
+widget_spacing     = 4
 hover_highlight    = true
 scale              = 1.0
 
-# Widget Capsules (Windows 11 Subtle container)
-capsule            = true
-capsule_fill       = "surface_container"
-capsule_thickness  = 0.84
-capsule_radius     = 7.0
-capsule_opacity    = 0.70
+# Windows 11 has flat icons without capsule borders/pills
+capsule            = false
 
-start  = ["workspaces"]
-center = ["fedora-logo", "taskbar"]
-end    = ["tray", "cpu-usage", "volume", "brightness", "battery", "network", "control-center", "clock"]
+start  = []
+center = ["windows-logo", "taskbar"]
+end    = ["tray", "network", "win-volume", "win-battery", "win-clock"]
 
 [bar.default.dead_zone.actions]
 left        = "panel-toggle launcher"
