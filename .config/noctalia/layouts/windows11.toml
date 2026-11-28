@@ -26,7 +26,7 @@ enabled            = true
 auto_hide          = false
 reserve_space      = true
 layer              = "top"
-thickness          = 44
+thickness          = 34
 background_opacity = 0.85
 border_width       = 0.0
 shadow             = false
@@ -38,7 +38,7 @@ margin_edge        = 0
 padding            = 12
 widget_spacing     = 12
 hover_highlight    = true
-scale              = 1.08
+scale              = 0.98
 
 # Windows 11 has flat icons without capsule borders/pills
 capsule            = false
