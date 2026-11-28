@@ -85,8 +85,8 @@ else
     
     # Reload Niri and Noctalia
     reload_niri
-    noctalia msg dock-hide >/dev/null 2>&1 || true
-    noctalia msg config-set dock.enabled false >/dev/null 2>&1 || true
+    noctalia msg config-set dock.enabled true >/dev/null 2>&1 || true
+    noctalia msg dock-show >/dev/null 2>&1 || true
     noctalia msg config-reload >/dev/null 2>&1 || true
     noctalia msg osd-show '{"icon":"device-desktop","value":"Layout: macOS Mode"}' >/dev/null 2>&1 || true
     echo "Switched to macOS layout (5px gaps, top bar)"
