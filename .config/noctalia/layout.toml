@@ -1,6 +1,6 @@
 # ==============================================================================
-# NOCTALIA LAYOUT: WINDOWS 11 STYLE
-# Bottom taskbar (40px), centered Start + app icons, attached Start menu, no capsule borders
+# NOCTALIA LAYOUT: MACOS STYLE
+# Top bar (26px), subtle capsule pills, floating center Spotlight launcher
 # ==============================================================================
 
 [shell.panel]
@@ -9,8 +9,8 @@ borders                  = true
 shadow                   = true
 list_item_background     = true
 floating_layer           = "overlay"
-launcher_placement       = "attached"
-launcher_position        = "bottom_center"
+launcher_placement       = "floating"
+launcher_position        = "center"
 clipboard_placement      = "floating"
 clipboard_position       = "center"
 control_center_placement = "attached"
@@ -21,12 +21,12 @@ polkit_position          = "center"
 floating_offset          = 4
 
 [bar.default]
-position           = "bottom"
+position           = "top"
 enabled            = true
 auto_hide          = false
 reserve_space      = true
 layer              = "top"
-thickness          = 34
+thickness          = 26
 background_opacity = 0.85
 border_width       = 0.0
 shadow             = false
@@ -35,17 +35,21 @@ panel_overlap      = 0
 radius             = 0
 margin_ends        = 0
 margin_edge        = 0
-padding            = 12
-widget_spacing     = 12
+padding            = 10
+widget_spacing     = 9
 hover_highlight    = true
-scale              = 0.98
+scale              = 0.95
 
-# Windows 11 has flat icons without capsule borders/pills
-capsule            = false
+# Widget Capsules (Subtle Pill separation)
+capsule            = true
+capsule_fill       = "surface_container"
+capsule_thickness  = 0.78
+capsule_radius     = 6.0
+capsule_opacity    = 0.65
 
-start  = []
-center = ["windows-logo", "taskbar"]
-end    = ["tray", "network", "win-volume", "win-battery", "win-clock"]
+start  = ["fedora-logo", "workspaces", "active_window"]
+center = ["media"]
+end    = ["tray", "cpu-usage", "volume", "brightness", "battery", "network", "control-center", "clock"]
 
 [bar.default.dead_zone.actions]
 left        = "panel-toggle launcher"

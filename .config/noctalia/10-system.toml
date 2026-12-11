@@ -16,10 +16,10 @@ color = "#ffb4ab"
 path = "/home/rodwell/.local/share/calendars/personal"
 
 [dock]
-enabled = false
+enabled = true
 
 [plugins]
-enabled = [ "noctalia/notes", "rodwell/calendar", "rodwell/keybind-editor", "rodwell/layout-switcher" ]
+enabled = [ "noctalia/notes", "rodwell/calendar", "rodwell/keybind-editor" ]
 
 [plugin_settings."noctalia/notes"]
 notes_dir = "/QuickNotes"

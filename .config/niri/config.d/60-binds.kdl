@@ -25,10 +25,6 @@ binds {
     Mod+Shift+Q hotkey-overlay-title="Session Menu" { spawn-sh "noctalia msg panel-toggle session"; }
     Alt+Tab { spawn-sh "noctalia msg window-switcher"; }
 
-    // Desktop Layout Switcher (Visual Picker Modal & Quick Direct Toggle)
-    Mod+Shift+L hotkey-overlay-title="Layout Selector: Visual Picker" { spawn-sh "noctalia msg panel-open launcher /layout"; }
-    Mod+Ctrl+Shift+L hotkey-overlay-title="Toggle Desktop Layout (Quick)" { spawn-sh "layout-switch toggle"; }
-
     // Media Controls
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "noctalia msg volume-up"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "noctalia msg volume-down"; }

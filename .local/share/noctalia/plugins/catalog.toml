@@ -36,16 +36,3 @@ icon = "keyboard"
 description = "Search, filter, and edit Niri keyboard shortcuts."
 plugin_api = 26
 tags = ["system", "utility"]
-
-[[plugin]]
-id = "rodwell/layout-switcher"
-name = "Layout Switcher"
-version = "1.0.0"
-updated_at = 1795904501
-added_at = 1795904501
-author = "rodwell"
-license = "MIT"
-icon = "device-desktop"
-description = "Interactive layout selector for macOS and Windows 11 styles."
-plugin_api = 26
-tags = ["system", "utility", "desktop"]
